@@ -9,4 +9,5 @@ mkdir -p "$dist_root/server" "$dist_root/.openai"
 cp "$project_root/worker/index.js" "$dist_root/server/index.js"
 cp "$project_root/.openai/hosting.json" "$dist_root/.openai/hosting.json"
 
+cp -R "$project_root/drizzle" "$dist_root/drizzle"
 echo "Built $dist_root"

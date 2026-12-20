@@ -1,8 +1,8 @@
 # Fieldwork · Competitor research agent
 
-Enter a company, product, or domain and get a draft comparison of up to three competitors. Fieldwork pairs a 26-node n8n workflow with a private web app. Each report explains why the companies compete, links to supporting sources, and flags missing pricing or product evidence.
+Enter a company, product, or domain and get a draft comparison of up to three competitors. Fieldwork pairs a 26-node n8n workflow with a public cohort demo. Each report explains why the companies compete, links to supporting sources, and flags missing pricing or product evidence.
 
-**[Import the n8n workflow](workflows/market-research-agent.json)** · **[Review live test results](examples/live-tests.md)** · **[Set up the website](website/README.md)**
+**[Try Fieldwork](https://fieldwork-research-sarthak.branchingpeacock256.chatgpt.site)** · **[Import the n8n workflow](workflows/market-research-agent.json)** · **[Review live test results](examples/live-tests.md)** · **[Set up the website](website/README.md)**
 
 ## Try it without API keys
 
@@ -44,17 +44,17 @@ Import [the production export](workflows/market-research-agent.json) into a new 
 
 For chat-only use, remove the **Private website** trigger from your imported copy. Keep the chat private, open **Chat** in the n8n editor, and enter `Notion`. Check the report, source links and any verification gaps. If a name is ambiguous, add its market or country.
 
-For website use, configure the separate inbound credential before publishing. Follow the [website setup guide](website/README.md). The hosted app remains private. Repository access does not grant access to the owner’s website or provider accounts.
+For website use, configure the separate inbound credential before publishing. Follow the [website setup guide](website/README.md). The public demo accepts anonymous searches. Requests to n8n still require a dedicated server credential. Forks need their own hosting and provider accounts.
 
 ## Costs and privacy
 
 A complete three-rival run normally makes 11 search requests and 8 model calls before retries. Provider quotas and n8n Cloud trial limits apply. Keep billing and automatic top-up disabled if using free allowances only. Self-hosted n8n Community Edition is an alternative after the Cloud trial.
 
-Use public company names. Queries go to You.com and research evidence goes to Gemini. The export disables saving execution data on success, failure and manual runs. The web app retains up to 20 recent reports in browser storage. The final review is a warning for the reader. There is no automatic external publication, email or CRM write.
+Use public company names. Queries go to You.com and research evidence goes to Gemini. The export disables saving execution data on success, failure and manual runs. The public demo permits one live search per minute, 40 per UTC day and 200 in total across all visitors. Attempts count even if a provider fails. The server stores reservation times, while the web app retains up to 20 recent reports in browser storage. Clear saved reports before leaving a shared computer. The final review is a warning for the reader. There is no automatic external publication, email or CRM write.
 
 ## Verify a change
 
-Use Python 3.12 and Node.js 22 or newer. The tests use standard libraries and simulated data.
+Use Python 3.12 and Node.js 22.14 or newer with the built-in SQLite module. The tests use standard libraries and simulated data.
 
 ```sh
 python3 -m unittest discover -s tests -v
