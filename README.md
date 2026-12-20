@@ -4,6 +4,12 @@ Enter a company, product, or domain and get a draft comparison of up to three co
 
 **[Try Fieldwork](https://fieldwork-research-sarthak.branchingpeacock256.chatgpt.site)** · **[Import the n8n workflow](workflows/market-research-agent.json)** · **[Review live test results](examples/live-tests.md)** · **[Set up the website](website/README.md)**
 
+## Video demo
+
+**[Watch the 3-minute 59-second walkthrough](https://sarthakagrawal9128.github.io/market-research-agent/)** · [Download the MP4](https://github.com/sarthakagrawal9128/market-research-agent/raw/refs/heads/main/docs/Fieldwork-Demo.mp4)
+
+Follow a live Notion search through the n8n workflow, inspect the sources and see how the report flags missing pricing. At 2:40, an offline test shows what happens when two tools fail. At 3:11, I explain how I used Codex to build and test Fieldwork. English captions are available in the player.
+
 ## API keys for your own installation
 
 **Bring your own You.com and Google Gemini API keys.** Create both credentials in your own n8n account and [connect them to the workflow](#run-live-research). A fork includes no working keys or access to the hosted backend. For a website deployment, generate a separate webhook secret and keep it on the server. Never paste secrets into the workflow JSON, browser code, GitHub or screenshots.

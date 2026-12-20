@@ -1,0 +1,281 @@
+WEBVTT
+
+00:00.270 --> 00:04.792
+Which products compete with Notion, and
+which claims can we actually verify?
+
+00:04.792 --> 00:08.960
+I built Fieldwork to answer both
+questions in one research report.
+
+00:09.820 --> 00:12.165
+I'm using the public website, signed out.
+
+00:12.165 --> 00:15.712
+I'll type Notion into the search box and
+click Run Research.
+
+00:15.712 --> 00:17.455
+This starts a fresh search.
+
+00:17.455 --> 00:20.101
+The cards in the library are saved
+examples.
+
+00:20.970 --> 00:23.942
+Let's use the wait to look inside the
+workflow.
+
+00:23.942 --> 00:26.914
+I built it in n8n, using 26 connected
+nodes.
+
+00:26.914 --> 00:30.856
+The website checks the request and
+reserves a shared usage slot before it
+
+00:30.856 --> 00:32.312
+calls a protected webhook.
+
+00:32.312 --> 00:34.374
+The keys stay on the server.
+
+00:35.270 --> 00:39.299
+The webhook and the private chat trigger
+feed the same starting point.
+
+00:39.299 --> 00:43.076
+The workflow assigns a run identifier,
+then asks You.com for competitors and
+
+00:43.076 --> 00:43.642
+alternatives.
+
+00:43.642 --> 00:47.356
+It combines the two sets of results and
+removes duplicate links.
+
+00:48.220 --> 00:49.488
+Gemini proposes candidates.
+
+00:49.488 --> 00:53.494
+A code node checks each name against the
+search results, removes Notion
+
+00:53.494 --> 00:56.431
+itself, and keeps up to three distinct
+rivals.
+
+00:56.431 --> 01:01.438
+If it can't confirm a match, the site
+asks for more context, like a market
+
+01:01.438 --> 01:02.373
+or country.
+
+01:03.270 --> 01:06.252
+The loop handles one competitor at a
+time.
+
+01:06.252 --> 01:09.912
+Three searches look for pricing, official
+features, and recent news.
+
+01:09.912 --> 01:12.216
+A matching step filters out namesakes.
+
+01:12.216 --> 01:16.282
+The second agent selects relevant
+evidence, and the third turns it into
+
+01:16.282 --> 01:17.231
+structured claims.
+
+01:18.120 --> 01:22.335
+Before the loop moves on, a verification
+node checks links and price numbers
+
+01:22.335 --> 01:23.892
+against the retrieved text.
+
+01:23.892 --> 01:28.042
+After the last pass, the workflow gathers
+only records from this run.
+
+01:28.042 --> 01:32.258
+Gemini writes strategy notes, and the
+final node flags the report for human
+
+01:32.258 --> 01:32.842
+review.
+
+01:33.720 --> 01:35.332
+Here's the actual result.
+
+01:35.332 --> 01:37.952
+The live request took about 35 seconds.
+
+01:37.952 --> 01:40.572
+The report names ClickUp, Coda, and
+Airtable.
+
+01:40.572 --> 01:43.191
+At the top, you'll see strategy notes.
+
+01:43.191 --> 01:47.222
+I treat these as ideas to test, like
+connecting documents to automated
+
+01:47.222 --> 01:47.826
+tasks.
+
+01:48.720 --> 01:50.576
+Let's scroll down to ClickUp.
+
+01:50.576 --> 01:53.392
+The reason for including it is right
+here.
+
+01:53.392 --> 01:55.888
+Both products combine documents and task
+management.
+
+01:55.888 --> 02:00.367
+To check a quoted price, I'd follow the
+vendor link and confirm the plan,
+
+02:00.367 --> 02:01.903
+currency, and billing period.
+
+02:02.770 --> 02:04.225
+Now look at Coda.
+
+02:04.225 --> 02:07.803
+The workflow found product features, but
+it couldn't verify a price.
+
+02:07.803 --> 02:09.258
+It says so explicitly.
+
+02:09.258 --> 02:13.805
+As the reviewer, I'd leave that field
+open until I could confirm it from the
+
+02:13.805 --> 02:14.351
+vendor.
+
+02:15.220 --> 02:17.391
+Airtable competes from a different angle.
+
+02:17.391 --> 02:19.881
+Its focus is on data and workflows.
+
+02:19.881 --> 02:23.713
+Seeing these three explanations side by
+side helps me decide whether each
+
+02:23.713 --> 02:25.565
+rival belongs in the comparison.
+
+02:26.420 --> 02:30.637
+Back at the top, I can download the draft
+as a Markdown file.
+
+02:30.637 --> 02:32.715
+Here's the file from this run.
+
+02:32.715 --> 02:36.382
+It preserves the source links and calls
+out verification gaps, so another
+
+02:36.382 --> 02:39.377
+person can review the evidence before
+sharing any conclusions.
+
+02:40.270 --> 02:42.626
+What happens when a tool fails?
+
+02:42.626 --> 02:46.715
+I ran a second, offline workflow in n8n,
+with fictional companies.
+
+02:46.715 --> 02:50.458
+I made the news search and final summary
+return errors.
+
+02:50.458 --> 02:54.893
+I also gave the analysis step a price of
+$999 for Folio.
+
+02:55.770 --> 02:57.363
+Here's what came back.
+
+02:57.363 --> 02:59.619
+The workflow kept all three records.
+
+02:59.619 --> 03:02.208
+Pebble and Atlas retained their supported
+prices.
+
+03:02.208 --> 03:03.801
+Folio's price failed verification.
+
+03:03.801 --> 03:08.048
+The report marked the missing news, and
+the review flag stayed on.
+
+03:08.048 --> 03:10.637
+A person still decides what to publish.
+
+03:11.520 --> 03:16.482
+I used OpenAI Codex to turn my design
+into an importable workflow, write the
+
+03:16.482 --> 03:19.247
+JavaScript checks, and connect the public
+interface.
+
+03:19.247 --> 03:23.429
+I asked it to prioritize official sources
+and handle unfamiliar companies.
+
+03:23.429 --> 03:27.612
+We tested those changes with both live
+searches and controlled failures.
+
+03:28.470 --> 03:31.866
+The automated checks cover duplicate
+competitors, invented citations, and
+
+03:31.866 --> 03:33.300
+isolation between runs.
+
+03:33.300 --> 03:37.752
+Website tests also check rate limits and
+that credentials stay private.
+
+03:37.752 --> 03:39.563
+All 21 checks passed.
+
+03:39.563 --> 03:40.997
+They test behavior.
+
+03:40.997 --> 03:44.318
+A reader still has to judge the research.
+
+03:45.170 --> 03:46.043
+That's Fieldwork.
+
+03:46.043 --> 03:50.095
+Start with one company, follow the
+evidence, and decide which claims you can
+
+03:50.095 --> 03:50.656
+defend.
+
+03:50.656 --> 03:55.332
+You can try a saved report without
+spending any search credits, or run a new
+
+03:55.332 --> 03:57.140
+comparison from the public site.
