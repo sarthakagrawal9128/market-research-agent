@@ -1,5 +1,7 @@
 # Deploy the Fieldwork website
 
+**Use your own credentials.** Add your own You.com and Gemini API keys directly in n8n. Generate a separate webhook secret for your deployment. Keep the example file unchanged and never commit a populated configuration or put keys in browser code.
+
 The Worker serves the interface and forwards rate-limited research requests to n8n. This portable copy reads the webhook URL from the environment and keeps the n8n endpoint and access credential on the server.
 
 1. In n8n, configure the [workflow and credentials](../README.md#run-live-research). Generate a dedicated random secret for the inbound Header Auth credential. For example, use a password manager to generate 64 random characters. Keep both provider API keys in n8n.

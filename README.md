@@ -4,6 +4,12 @@ Enter a company, product, or domain and get a draft comparison of up to three co
 
 **[Try Fieldwork](https://fieldwork-research-sarthak.branchingpeacock256.chatgpt.site)** · **[Import the n8n workflow](workflows/market-research-agent.json)** · **[Review live test results](examples/live-tests.md)** · **[Set up the website](website/README.md)**
 
+## API keys for your own installation
+
+**Bring your own You.com and Google Gemini API keys.** Create both credentials in your own n8n account and [connect them to the workflow](#run-live-research). A fork includes no working keys or access to the hosted backend. For a website deployment, generate a separate webhook secret and keep it on the server. Never paste secrets into the workflow JSON, browser code, GitHub or screenshots.
+
+The hosted demo needs no login or personal keys. Open a saved example to use zero live credits. Each new search draws from the owner’s shared, limited allowance. For free-only use on your own installation, leave billing and automatic top-ups disabled and check provider limits before publishing.
+
 ## Try it without API keys
 
 1. Run `python3 tests/demo.py > fieldwork-demo.json` from the repository root.
@@ -57,6 +63,7 @@ Use public company names. Queries go to You.com and research evidence goes to Ge
 Use Python 3.12 and Node.js 22.14 or newer with the built-in SQLite module. The tests use standard libraries and simulated data.
 
 ```sh
+# Stage intended changes first. The credential check scans the Git index.
 python3 -m unittest discover -s tests -v
 node --test website/tests.mjs
 ```
