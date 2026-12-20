@@ -1,0 +1,9 @@
+{
+  "name": "fieldwork-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests.mjs",
+    "build": "bash scripts/build.sh && node scripts/validate-artifact.mjs"
+  }
+}

@@ -1,0 +1,25 @@
+# No tokens, customer research exports or workflow secrets in the repository
+.env
+.env.*
+!.env.example
+*credentials*.json
+secrets/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+runs/
+# Local site identity, compiled builds and execution artifacts
+website/.openai/
+website/dist/
+*.log
+*.zip
+*.sqlite*
+.runtime/
+.state/
+# Private planning material supplied with the initial handoff
+/AGENTS.md
+/docs/CODEX_PROJECT_CONTEXT.md
+/docs/CODEX_START_PROMPT.md
+
+/fieldwork-demo.json
